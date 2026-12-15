@@ -1,12 +1,5 @@
-import os
-
-line = "Deploying on Friday is just scheduling your incident for the exact moment everyone with the rollback password goes offline."
-
-try:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(line + "\n")
-except Exception:
-    pass
-
+from pathlib import Path
+line = "Deploying on Friday is letting your code plan your weekend: a 3 a.m. rollback, in pajamas."
+Path("/output").mkdir(parents=True, exist_ok=True)
+Path("/output/entry.txt").write_text(line + "\n")
 print(line)
